@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+.venv/
+env/
+ENV/
+
+# Dados locais e temporários
+data/
+*.db
+*.sqlite3
+
+# Binários externos (FFmpeg é baixado separadamente ou vai no instalador/Release)
+bin/*.exe
+bin/*.dll
+
+# Build e Empacotamento (PyInstaller / Nuitka / Inno Setup)
+build/
+dist/
+*.spec
+Output/
+*.iss.bak
+
+# IDEs e Sistema
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Arquivos de teste de mídia
+*.mp4
+*.mp3
+*.wav
+*.mkv
+*.lrc

@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Central de Mídia</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/theme.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <h1>Central de Mídia</h1>
+      <span class="version-badge">v1.0</span>
+    </div>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="converter">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="3" width="20" height="14" rx="2" />
+          <line x1="8" y1="21" x2="16" y2="21" />
+          <line x1="12" y1="17" x2="12" y2="21" />
+        </svg>
+        <span>Slides (PDF/PPTX)</span>
+      </button>
+
+      <button class="tab-btn" data-tab="pdf-tools">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+          <polyline points="14 2 14 8 20 8" />
+          <line x1="16" y1="13" x2="8" y2="13" />
+          <line x1="16" y1="17" x2="8" y2="17" />
+        </svg>
+        <span>Ferramentas PDF</span>
+      </button>
+
+      <button class="tab-btn" data-tab="media-tools">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="2" width="20" height="20" rx="2.18" />
+          <line x1="7" y1="2" x2="7" y2="22" />
+          <line x1="17" y1="2" x2="17" y2="22" />
+          <line x1="2" y1="12" x2="22" y2="12" />
+        </svg>
+        <span>Vídeo & Áudio</span>
+      </button>
+
+      <button class="tab-btn" data-tab="downloader">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+          <polyline points="7 10 12 15 17 10" />
+          <line x1="12" y1="15" x2="12" y2="3" />
+        </svg>
+        <span>Downloads</span>
+      </button>
+
+      <button class="tab-btn" data-tab="stems">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="4" y1="21" x2="4" y2="14" />
+          <line x1="4" y1="10" x2="4" y2="3" />
+          <line x1="12" y1="21" x2="12" y2="12" />
+          <line x1="12" y1="8" x2="12" y2="3" />
+          <line x1="20" y1="21" x2="20" y2="16" />
+          <line x1="20" y1="12" x2="20" y2="3" />
+          <circle cx="4" cy="12" r="2" />
+          <circle cx="12" cy="10" r="2" />
+          <circle cx="20" cy="14" r="2" />
+        </svg>
+        <span>Separador IA</span>
+      </button>
+
+      <button class="tab-btn" data-tab="karaoke">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" />
+          <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+          <line x1="12" y1="19" x2="12" y2="23" />
+          <line x1="8" y1="23" x2="16" y2="23" />
+        </svg>
+        <span>Estúdio Karaokê</span>
+      </button>
+    </nav>
+
+    <div class="topbar-actions">
+      <button id="refreshTabBtn" class="btn-secondary btn-icon-text" title="Limpar campos e mensagens da aba atual">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+          <polyline points="21 3 21 9 15 9" />
+        </svg>
+        <span>Limpar Aba</span>
+      </button>
+
+      <button id="openThemeBtn" class="btn-secondary btn-icon-text" title="Personalizar cores do aplicativo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="4" y1="21" x2="4" y2="14" />
+          <line x1="4" y1="10" x2="4" y2="3" />
+          <line x1="12" y1="21" x2="12" y2="12" />
+          <line x1="12" y1="8" x2="12" y2="3" />
+          <line x1="20" y1="21" x2="20" y2="16" />
+          <line x1="20" y1="12" x2="20" y2="3" />
+          <line x1="1" y1="14" x2="7" y2="14" />
+          <line x1="9" y1="8" x2="15" y2="8" />
+          <line x1="17" y1="16" x2="23" y2="16" />
+        </svg>
+        <span>Cores</span>
+      </button>
+
+      <button id="openAboutBtn" class="btn-secondary btn-icon-text" title="Informações do sistema e diagnóstico">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10" />
+          <line x1="12" y1="16" x2="12" y2="12" />
+          <line x1="12" y1="8" x2="12.01" y2="8" />
+        </svg>
+        <span>Sobre</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="content">
+    <!-- ABA 1: Conversor PDF <-> PPTX -->
+    <section id="tab-converter" class="tab-panel active">
+      <div class="converter-grid">
+        <div class="card">
+          <h2>Conversor PDF ↔ PPTX</h2>
+          <p class="muted small">100% offline. Seus arquivos nunca saem deste computador.</p>
+
+          <label id="convDropzone" class="dropzone">
+            <input id="convFileInput" type="file" accept=".pdf,.pptx" hidden />
+            <span class="dropzone-title">Clique ou arraste um arquivo PDF ou PPTX</span>
+            <span id="convFileInfo" class="muted small">Nenhum arquivo selecionado</span>
+          </label>
+
+          <div id="convOptions" class="form-stack hidden">
+            <div class="form-group">
+              <label for="convOutputName">Nome do arquivo de saída</label>
+              <div class="input-with-badge">
+                <input id="convOutputName" type="text" placeholder="Nome do arquivo" />
+                <span id="convTargetExt" class="ext-badge">.pptx</span>
+              </div>
+            </div>
+
+            <div id="convModeGroup" class="form-group">
+              <label for="convMode">Modo de conversão (PDF → PPTX)</label>
+              <select id="convMode">
+                <option value="visual">Visual Fiel (Slides em imagem HD — recomendado para projeção)</option>
+                <option value="editable">Texto Editável (Extrai textos e imagens)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>Pasta de destino</label>
+              <div class="folder-picker">
+                <input id="convFolderPath" type="text" readonly placeholder="Selecione onde salvar..." />
+                <button id="convSelectFolderBtn" class="btn-secondary" type="button">Escolher Pasta</button>
+              </div>
+            </div>
+
+            <div class="action-row">
+              <button id="convStartBtn" class="btn-primary" type="button">Converter e Salvar</button>
+              <button id="convCancelBtn" class="btn-danger" type="button">Cancelar</button>
+            </div>
+          </div>
+
+          <p id="convStatus" class="status-msg"></p>
+        </div>
+
+        <div class="card">
+          <div class="card-header-row">
+            <h2>Pré-visualização</h2>
+            <span id="convPageCount" class="muted small"></span>
+          </div>
+          <div id="convPreviewGrid" class="preview-grid">
+            <p class="muted small">Envie um PDF ou PPTX para visualizar as páginas antes de converter.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card mt-20">
+        <h2>Histórico de Conversões</h2>
+        <div class="table-wrap">
+          <table class="history-table">
+            <thead>
+              <tr>
+                <th>Data</th>
+                <th>Conversão</th>
+                <th>Original</th>
+                <th>Salvo como</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody id="convHistoryBody">
+              <tr><td colspan="5" class="muted">Nenhuma conversão registrada ainda.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABA 2: Ferramentas PDF -->
+    <section id="tab-pdf-tools" class="tab-panel">
+      <div class="subtabs">
+        <button class="subtab-btn active" data-subtab="merge">Juntar PDFs</button>
+        <button class="subtab-btn" data-subtab="organize">Organizar / Girar / Extrair</button>
+        <button class="subtab-btn" data-subtab="compress">Comprimir PDF</button>
+        <button class="subtab-btn" data-subtab="images">PDF → Imagens</button>
+      </div>
+
+      <!-- 2.1 Juntar PDFs -->
+      <div id="subtab-merge" class="subtab-panel active card">
+        <h2>Juntar PDFs</h2>
+        <p class="muted small">Selecione dois ou mais PDFs e ajuste a ordem antes de unir.</p>
+
+        <label class="dropzone">
+          <input id="mergeFileInput" type="file" accept=".pdf" multiple hidden />
+          <span class="dropzone-title">Clique ou arraste arquivos PDF</span>
+          <span class="muted small">Você pode adicionar mais arquivos quantas vezes quiser</span>
+        </label>
+
+        <ul id="mergeFileList" class="file-list"></ul>
+
+        <div class="form-row-2 mt-16">
+          <div class="form-group">
+            <label for="mergeOutputName">Nome do PDF final</label>
+            <input id="mergeOutputName" type="text" value="boletim_unido" />
+          </div>
+          <div class="form-group">
+            <label>Pasta de destino</label>
+            <div class="folder-picker">
+              <input id="mergeFolderPath" type="text" readonly placeholder="Selecione a pasta..." />
+              <button id="mergeSelectFolderBtn" class="btn-secondary" type="button">Escolher Pasta</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="action-row mt-16">
+          <button id="mergeRunBtn" class="btn-primary" type="button">Juntar e Salvar PDF</button>
+          <button id="mergeCancelBtn" class="btn-danger" type="button">Cancelar</button>
+        </div>
+        <p id="mergeStatus" class="status-msg"></p>
+      </div>
+
+      <!-- 2.2 Organizar / Girar / Extrair -->
+      <div id="subtab-organize" class="subtab-panel card">
+        <h2>Organizar, Girar ou Extrair Páginas</h2>
+        <p class="muted small">Carregue um PDF, gire, reordene ou desmarque as páginas que deseja remover.</p>
+
+        <label class="dropzone">
+          <input id="orgFileInput" type="file" accept=".pdf" hidden />
+          <span class="dropzone-title">Clique ou arraste um PDF</span>
+          <span id="orgFileInfo" class="muted small">Nenhum arquivo carregado</span>
+        </label>
+
+        <div id="orgWorkspace" class="hidden">
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="orgOutputName">Nome do arquivo de saída</label>
+              <input id="orgOutputName" type="text" />
+            </div>
+            <div class="form-group">
+              <label>Pasta de destino</label>
+              <div class="folder-picker">
+                <input id="orgFolderPath" type="text" readonly placeholder="Selecione a pasta..." />
+                <button id="orgSelectFolderBtn" class="btn-secondary" type="button">Escolher Pasta</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="org-toolbar mt-16">
+            <button id="orgSelectAllBtn" class="btn-secondary btn-sm" type="button">Marcar Todas</button>
+            <button id="orgClearAllBtn" class="btn-secondary btn-sm" type="button">Desmarcar Todas</button>
+            <button id="orgSaveBtn" class="btn-primary" type="button">Salvar PDF Editado</button>
+            <button id="orgCancelBtn" class="btn-danger" type="button">Cancelar</button>
+          </div>
+
+          <div id="orgPagesGrid" class="preview-grid org-grid mt-16"></div>
+        </div>
+        <p id="orgStatus" class="status-msg"></p>
+      </div>
+
+      <!-- 2.3 Comprimir PDF -->
+      <div id="subtab-compress" class="subtab-panel card">
+        <h2>Comprimir PDF</h2>
+        <p class="muted small">Ideal para diminuir o peso de apresentações e avisos exportados do Canva.</p>
+
+        <label class="dropzone">
+          <input id="compFileInput" type="file" accept=".pdf" hidden />
+          <span class="dropzone-title">Clique ou arraste um PDF</span>
+          <span id="compFileInfo" class="muted small">Nenhum arquivo carregado</span>
+        </label>
+
+        <div id="compOptions" class="form-stack hidden">
+          <div class="form-group">
+            <label for="compLevel">Nível de compressão</label>
+            <select id="compLevel">
+              <option value="light">Leve (Mantém texto selecionável, apenas limpa dados extras)</option>
+              <option value="medium" selected>Média — Recomendado (150 DPI, ótimo equilíbrio para WhatsApp/telão)</option>
+              <option value="strong">Forte (100 DPI, menor tamanho possível)</option>
+            </select>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="compOutputName">Nome do arquivo de saída</label>
+              <input id="compOutputName" type="text" />
+            </div>
+            <div class="form-group">
+              <label>Pasta de destino</label>
+              <div class="folder-picker">
+                <input id="compFolderPath" type="text" readonly placeholder="Selecione a pasta..." />
+                <button id="compSelectFolderBtn" class="btn-secondary" type="button">Escolher Pasta</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="action-row">
+            <button id="compRunBtn" class="btn-primary" type="button">Comprimir e Salvar</button>
+            <button id="compCancelBtn" class="btn-danger" type="button">Cancelar</button>
+          </div>
+        </div>
+        <p id="compStatus" class="status-msg"></p>
+      </div>
+
+      <!-- 2.4 PDF para Imagens -->
+      <div id="subtab-images" class="subtab-panel card">
+        <h2>Exportar PDF para Imagens</h2>
+        <p class="muted small">Salva cada página do PDF como uma imagem separada (ótimo para OBS ou softwares de projeção).</p>
+
+        <label class="dropzone">
+          <input id="imgFileInput" type="file" accept=".pdf" hidden />
+          <span class="dropzone-title">Clique ou arraste um PDF</span>
+          <span id="imgFileInfo" class="muted small">Nenhum arquivo carregado</span>
+        </label>
+
+        <div id="imgOptions" class="form-stack hidden">
+          <div class="form-row-3">
+            <div class="form-group">
+              <label for="imgPrefix">Prefixo das imagens</label>
+              <input id="imgPrefix" type="text" value="slide" />
+            </div>
+            <div class="form-group">
+              <label for="imgFormat">Formato</label>
+              <select id="imgFormat">
+                <option value="png">PNG (Melhor nitidez)</option>
+                <option value="jpg">JPG (Mais leve)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="imgDpi">Qualidade (DPI)</label>
+              <select id="imgDpi">
+                <option value="150">150 DPI (Rápido)</option>
+                <option value="180" selected>180 DPI (Full HD)</option>
+                <option value="250">250 DPI (Alta Definição)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Pasta onde salvar as imagens</label>
+            <div class="folder-picker">
+              <input id="imgFolderPath" type="text" readonly placeholder="Selecione a pasta..." />
+              <button id="imgSelectFolderBtn" class="btn-secondary" type="button">Escolher Pasta</button>
+            </div>
+          </div>
+
+          <div class="action-row">
+            <button id="imgRunBtn" class="btn-primary" type="button">Exportar Imagens</button>
+            <button id="imgCancelBtn" class="btn-danger" type="button">Cancelar</button>
+          </div>
+        </div>
+        <p id="imgStatus" class="status-msg"></p>
+      </div>
+    </section>
+
+    <!-- ABA 3: Vídeo & Áudio -->
+    <section id="tab-media-tools" class="tab-panel">
+      <div id="ffmpegWarning" class="alert-banner hidden">
+        FFmpeg não encontrado! Baixe o <strong>ffmpeg.exe</strong> e coloque na pasta <code>bin/</code> do projeto para ativar esta aba.
+      </div>
+
+      <div class="converter-grid">
+        <div class="card">
+          <h2>Conversor e Cortador de Vídeo/Áudio</h2>
+          <p class="muted small">Padronize vídeos de celular/WhatsApp para o telão, corte trechos ou extraia o áudio.</p>
+
+          <label id="mediaDropzone" class="dropzone">
+            <input id="mediaFileInput" type="file" accept="video/*,audio/*" hidden />
+            <span class="dropzone-title">Clique ou arraste um vídeo ou áudio</span>
+            <span id="mediaFileInfo" class="muted small">MP4, MOV, MKV, AVI, MP3, WAV, M4A...</span>
+          </label>
+
+          <div id="mediaOptions" class="form-stack hidden">
+            <div class="form-group">
+              <label for="mediaAction">O que deseja fazer?</label>
+              <select id="mediaAction">
+                <option value="mp4_hd">Converter para MP4 Padrão Telão (H.264 + AAC)</option>
+                <option value="trim_fast">Apenas Cortar (Super rápido, mantém formato original)</option>
+                <option value="mp3">Extrair / Converter para Áudio MP3</option>
+                <option value="wav">Extrair / Converter para Áudio WAV (Sem compressão)</option>
+              </select>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="mediaStart">Início do corte (opcional)</label>
+                <input id="mediaStart" type="text" placeholder="00:00:00" />
+              </div>
+              <div class="form-group">
+                <label for="mediaEnd">Fim do corte (opcional)</label>
+                <input id="mediaEnd" type="text" placeholder="00:00:00" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="mediaOutputName">Nome do arquivo de saída</label>
+              <div class="input-with-badge">
+                <input id="mediaOutputName" type="text" />
+                <span id="mediaTargetExt" class="ext-badge">.mp4</span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Pasta de destino</label>
+              <div class="folder-picker">
+                <input id="mediaFolderPath" type="text" readonly placeholder="Selecione a pasta..." />
+                <button id="mediaSelectFolderBtn" class="btn-secondary" type="button">Escolher Pasta</button>
+              </div>
+            </div>
+
+            <div class="action-row">
+              <button id="mediaRunBtn" class="btn-primary" type="button">Processar e Salvar</button>
+              <button id="mediaCancelBtn" class="btn-danger" type="button">Cancelar</button>
+            </div>
+          </div>
+
+          <p id="mediaStatus" class="status-msg"></p>
+        </div>
+
+        <div class="card">
+          <h2>Player e Marcação de Corte</h2>
+          <p class="muted small">Pause no ponto exato do vídeo/áudio e use os botões abaixo para marcar o corte.</p>
+
+          <div id="mediaPlayerBox" class="media-player-box">
+            <p class="muted small">Envie um arquivo de vídeo ou áudio para carregar o player.</p>
+          </div>
+
+          <div id="mediaCutHelpers" class="row-actions mt-16 hidden">
+            <button id="mediaMarkStartBtn" class="btn-secondary" type="button">⏮ Marcar Início Aqui</button>
+            <button id="mediaMarkEndBtn" class="btn-secondary" type="button">Marcar Fim Aqui ⏭</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABA 4: Downloads -->
+    <section id="tab-downloader" class="tab-panel">
+      <div class="card">
+        <div class="version-bar">
+          <div>
+            <h2>Downloads de Mídia</h2>
+            <p class="muted small">Baixe vídeos, áudios ou playlists inteiras do YouTube, Instagram, Vimeo e outros.</p>
+          </div>
+          <div class="version-actions">
+            <span id="ytdlpVersion" class="muted small">yt-dlp: carregando...</span>
+            <button id="ytdlpUpdateBtn" class="btn-secondary btn-sm" type="button">Atualizar motor</button>
+          </div>
+        </div>
+
+        <div class="url-bar">
+          <input id="dlUrlInput" type="text" placeholder="Cole aqui o link do vídeo ou da playlist..." />
+          <button id="dlFetchBtn" class="btn-primary" type="button">Carregar Prévia</button>
+        </div>
+
+        <p id="dlUpdateStatus" class="status-msg"></p>
+
+        <!-- MODO 1: Vídeo Único -->
+        <div id="dlWorkspace" class="dl-workspace hidden">
+          <div class="dl-preview-card">
+            <img id="dlThumb" class="dl-thumb" alt="Capa do vídeo" />
+            <div class="dl-meta">
+              <h3 id="dlTitle"></h3>
+              <p id="dlChannel" class="muted small"></p>
+              <p id="dlDuration" class="muted small"></p>
+            </div>
+          </div>
+
+          <div class="form-stack mt-16">
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="dlMediaType">Formato</label>
+                <select id="dlMediaType">
+                  <option value="video">Vídeo (MP4)</option>
+                  <option value="audio">Apenas Áudio (MP3)</option>
+                </select>
+              </div>
+              <div id="dlQualityGroup" class="form-group">
+                <label for="dlQuality">Qualidade do vídeo</label>
+                <select id="dlQuality">
+                  <option value="best">Melhor disponível</option>
+                  <option value="1080" selected>Full HD (1080p)</option>
+                  <option value="720">HD (720p)</option>
+                  <option value="480">Leve (480p)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="dlOutputName">Nome do arquivo</label>
+                <div class="input-with-badge">
+                  <input id="dlOutputName" type="text" />
+                  <span id="dlTargetExt" class="ext-badge">.mp4</span>
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Pasta de destino</label>
+                <div class="folder-picker">
+                  <input id="dlFolderPath" type="text" readonly placeholder="Selecione onde salvar..." />
+                  <button id="dlSelectFolderBtn" class="btn-secondary" type="button">Escolher Pasta</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="action-row">
+              <button id="dlStartBtn" class="btn-primary" type="button">Baixar Agora</button>
+              <button id="dlCancelBtn" class="btn-danger" type="button">Cancelar</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- MODO 2: Playlist -->
+        <div id="dlPlaylistWorkspace" class="dl-workspace hidden">
+          <div class="playlist-header">
+            <div>
+              <h3 id="dlPlaylistTitle"></h3>
+              <span id="dlPlaylistCount" class="muted small"></span>
+            </div>
+            <div class="table-actions">
+              <button id="dlSelectAllBtn" class="btn-secondary btn-sm" type="button">Marcar Todos</button>
+              <button id="dlClearAllBtn" class="btn-secondary btn-sm" type="button">Desmarcar Todos</button>
+            </div>
+          </div>
+
+          <div id="dlPlaylistItems" class="playlist-list"></div>
+
+          <div class="form-stack mt-16">
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="dlPlMediaType">Formato para todos os marcados</label>
+                <select id="dlPlMediaType">
+                  <option value="video">Vídeo (MP4)</option>
+                  <option value="audio">Apenas Áudio (MP3)</option>
+                </select>
+              </div>
+              <div id="dlPlQualityGroup" class="form-group">
+                <label for="dlPlQuality">Qualidade do vídeo</label>
+                <select id="dlPlQuality">
+                  <option value="best">Melhor disponível</option>
+                  <option value="1080" selected>Full HD (1080p)</option>
+                  <option value="720">HD (720p)</option>
+                  <option value="480">Leve (480p)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label class="checkbox-inline">
+                  <input id="dlPlCreateSubfolder" type="checkbox" checked />
+                  <span>Criar subpasta com o nome da playlist</span>
+                </label>
+                <input id="dlPlSubfolderName" type="text" placeholder="Nome da subpasta" />
+              </div>
+              <div class="form-group">
+                <label>Pasta de destino</label>
+                <div class="folder-picker">
+                  <input id="dlPlFolderPath" type="text" readonly placeholder="Selecione onde salvar..." />
+                  <button id="dlPlSelectFolderBtn" class="btn-secondary" type="button">Escolher Pasta</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="action-row">
+              <button id="dlPlStartBtn" class="btn-primary" type="button">Baixar Vídeos Selecionados</button>
+              <button id="dlPlCancelBtn" class="btn-danger" type="button">Cancelar</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Barra de Progresso -->
+        <div id="dlProgressWrap" class="progress-wrap hidden">
+          <div class="progress-header">
+            <div class="progress-bar">
+              <div id="dlProgressFill" class="progress-fill" style="width: 0%"></div>
+            </div>
+            <button id="dlAbortActiveBtn" class="btn-danger btn-sm hidden" type="button">Cancelar Download</button>
+          </div>
+        </div>
+
+        <p id="dlStatus" class="status-msg"></p>
+      </div>
+
+      <!-- Histórico de Downloads -->
+      <div class="card mt-20">
+        <h2>Histórico de Downloads</h2>
+        <div class="table-wrap">
+          <table class="history-table">
+            <thead>
+              <tr>
+                <th>Data</th>
+                <th>Tipo</th>
+                <th>Título</th>
+                <th>Arquivo / Pasta</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody id="dlHistoryBody">
+              <tr><td colspan="5" class="muted">Nenhum download registrado ainda.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABA 5: Separador IA -->
+    <section id="tab-stems" class="tab-panel">
+      <div class="card">
+        <div class="version-bar">
+          <div>
+            <h2>Separador de Faixas (IA)</h2>
+            <p class="muted small">
+              Separa vocais e instrumentos automaticamente no seu computador.
+              Ao final, o app avisa caso alguma faixa fique quase muda para você decidir se quer apagá-la.
+            </p>
+          </div>
+          <div class="version-actions">
+            <span id="demucsVersion" class="muted small">Demucs: verificando...</span>
+            <button id="demucsInstallBtn" class="btn-secondary btn-sm" type="button">Instalar IA</button>
+          </div>
+        </div>
+
+        <p id="stemsInstallStatus" class="status-msg"></p>
+
+        <label id="stemsDropzone" class="dropzone">
+          <input id="stemsFileInput" type="file" accept=".mp3,.wav,.m4a,.ogg,.flac,.aac,.mp4,.mov,.mkv,.avi,.webm" hidden />
+          <span class="dropzone-title">Clique ou arraste uma música ou vídeo aqui</span>
+          <span id="stemsFileInfo" class="muted small">MP3, WAV, M4A, FLAC, MP4...</span>
+        </label>
+
+        <div id="stemsOptions" class="form-stack hidden">
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="stemsModel">Modo de separação</label>
+              <select id="stemsModel">
+                <option value="htdemucs_6s">6 Faixas (Vocais, Bateria, Baixo, Guitarra, Piano e Outros)</option>
+                <option value="htdemucs_ft">4 Faixas — Máxima Fidelidade (Vocais, Bateria, Baixo e Instrumental)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="stemsQuality">Qualidade do processamento</label>
+              <select id="stemsQuality">
+                <option value="standard">Padrão (Mais rápido)</option>
+                <option value="high">Alta Estabilidade (Menos quedas de volume, ~2x mais lento)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="stemsFolderName">Nome da pasta que vai guardar as faixas</label>
+              <input id="stemsFolderName" type="text" placeholder="Ex: Louvor_Domingo_6faixas" />
+            </div>
+            <div class="form-group">
+              <label for="stemsFormat">Formato das faixas salvas</label>
+              <select id="stemsFormat">
+                <option value="mp3_vbr" selected>MP3 Inteligente / VBR (Recomendado — até 60% mais leve)</option>
+                <option value="mp3_128">MP3 Compacto (128 kbps — menor tamanho)</option>
+                <option value="mp3_320">MP3 Máximo (320 kbps fixo — arquivos maiores)</option>
+                <option value="wav">WAV (Sem perda — ideal para mesa/DAW)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Pasta de destino</label>
+            <div class="folder-picker">
+              <input id="stemsFolderPath" type="text" readonly placeholder="Selecione onde salvar a pasta com as faixas..." />
+              <button id="stemsSelectFolderBtn" class="btn-secondary" type="button">Escolher Pasta</button>
+            </div>
+          </div>
+
+          <div class="action-row">
+            <button id="stemsStartBtn" class="btn-primary" type="button">Separar Faixas</button>
+            <button id="stemsCancelBtn" class="btn-danger" type="button">Cancelar</button>
+          </div>
+        </div>
+
+        <div id="stemsProgressWrap" class="progress-wrap hidden">
+          <div class="progress-header">
+            <div class="progress-bar">
+              <div id="stemsProgressFill" class="progress-fill" style="width: 0%"></div>
+            </div>
+            <button id="stemsAbortBtn" class="btn-danger btn-sm hidden" type="button">Interromper IA</button>
+          </div>
+        </div>
+
+        <p id="stemsStatus" class="status-msg"></p>
+      </div>
+
+      <!-- Combinador de Faixas (Karaokê / Playback) -->
+      <div id="stemsMixerCard" class="card mt-20 hidden">
+        <div class="playlist-header">
+          <div>
+            <h2>Combinar Faixas (Karaokê / Playback)</h2>
+            <p id="stemsMixerFolderLabel" class="muted small"></p>
+          </div>
+          <div class="table-actions">
+            <button id="stemsMixKaraokeBtn" class="btn-secondary btn-sm" type="button">Modo Karaokê (Sem Vocais)</button>
+            <button id="stemsMixAllBtn" class="btn-secondary btn-sm" type="button">Marcar Todas</button>
+            <button id="stemsMixNoneBtn" class="btn-secondary btn-sm" type="button">Desmarcar</button>
+            <button id="stemsMixCloseBtn" class="btn-secondary btn-sm" type="button">Fechar</button>
+          </div>
+        </div>
+
+        <div id="stemsMixerList" class="playlist-list"></div>
+
+        <div class="form-stack mt-16">
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="stemsMixOutputName">Nome do arquivo combinado</label>
+              <input id="stemsMixOutputName" type="text" value="Mix_Karaoke" />
+            </div>
+            <div class="form-group">
+              <label for="stemsMixFormat">Formato do arquivo final</label>
+              <select id="stemsMixFormat">
+                <option value="mp3_vbr" selected>MP3 Inteligente / VBR (Recomendado — leve e limpo)</option>
+                <option value="mp3_128">MP3 Compacto (128 kbps — menor tamanho)</option>
+                <option value="mp3_320">MP3 Máximo (320 kbps fixo — arquivos maiores)</option>
+                <option value="wav">WAV (Sem perda)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="action-row">
+            <button id="stemsMixRunBtn" class="btn-primary" type="button">Gerar Áudio Combinado</button>
+            <button id="stemsMixSendKarBtn" class="btn-secondary hidden" type="button">Enviar para Estúdio Karaokê →</button>
+            <button id="stemsMixOpenFolderBtn" class="btn-secondary" type="button">Abrir Pasta</button>
+          </div>
+        </div>
+
+        <p id="stemsMixStatus" class="status-msg"></p>
+      </div>
+
+      <div class="card mt-20">
+        <h2>Histórico de Separações</h2>
+        <div class="table-wrap">
+          <table class="history-table">
+            <thead>
+              <tr>
+                <th>Data</th>
+                <th>Modo</th>
+                <th>Música original</th>
+                <th>Pasta criada</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody id="stemsHistoryBody">
+              <tr><td colspan="5" class="muted">Nenhuma separação registrada ainda.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABA 6: Estúdio Karaokê -->
+    <section id="tab-karaoke" class="tab-panel">
+      <div class="card" style="margin-bottom: 20px;">
+        <div class="version-bar">
+          <div>
+            <h2>Estúdio de Vídeo Karaokê</h2>
+            <p class="muted small">
+              Sincronize manualmente no ritmo (Espaço) ou use a IA opcional para alinhar a letra automaticamente pelo Vocal Guia.
+            </p>
+          </div>
+          <div class="version-actions">
+            <span id="karAiVersion" class="muted small">IA Sync: verificando...</span>
+            <button id="karAiInstallBtn" class="btn-secondary btn-sm" type="button">Instalar IA</button>
+          </div>
+        </div>
+        <p id="karAiInstallStatus" class="status-msg"></p>
+      </div>
+
+      <div class="converter-grid">
+        <div class="card">
+          <h2>1. Arquivos do Karaokê</h2>
+          <p class="muted small">Use o Mix do Separador IA como Playback e o 01_Vocais como guia para cravar o tempo.</p>
+
+          <div class="form-stack">
+            <label class="dropzone">
+              <input id="karPlaybackInput" type="file" accept=".mp3,.wav,.m4a,.ogg,.flac,.aac" hidden />
+              <span class="dropzone-title">Áudio Playback (vai no vídeo final)</span>
+              <span id="karPlaybackInfo" class="muted small">MP3, WAV, M4A... (obrigatório)</span>
+            </label>
+
+            <div class="form-row-2">
+              <label class="dropzone">
+                <input id="karVocalInput" type="file" accept=".mp3,.wav,.m4a,.ogg,.flac,.aac" hidden />
+                <span class="dropzone-title">Vocal Guia (opcional)</span>
+                <span id="karVocalInfo" class="muted small">Opcional — ajuda a cravar o tempo</span>
+              </label>
+
+              <label class="dropzone">
+                <input id="karBgInput" type="file" accept=".jpg,.jpeg,.png,.webp,.mp4,.mov,.mkv,.webm" hidden />
+                <span class="dropzone-title">Imagem ou Vídeo de Fundo</span>
+                <span id="karBgInfo" class="muted small">Opcional — JPG, PNG ou MP4 em loop</span>
+              </label>
+            </div>
+
+            <div class="form-group">
+              <label for="karLyricsInput">Letra da música (uma frase por linha, na ordem cantada)</label>
+              <textarea id="karLyricsInput" class="kar-textarea" placeholder="Cole aqui a letra completa...&#10;Uma frase por linha"></textarea>
+            </div>
+
+            <div class="action-row">
+              <button id="karLoadLyricsBtn" class="btn-primary" type="button">Carregar Letra na Lista</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header-row">
+            <h2>2. Prévia ao Vivo (16:9)</h2>
+            <span id="karCurrentTime" class="muted small">00:00.00</span>
+          </div>
+
+          <div id="karPreviewStage" class="kar-stage">
+            <img id="karStageImg" class="kar-stage-media hidden" alt="Fundo" />
+            <video id="karStageVid" class="kar-stage-media hidden" muted loop playsinline></video>
+            <div id="karStageOverlay" class="kar-stage-overlay"></div>
+            <div class="kar-stage-lyrics">
+              <div id="karStageMain" class="kar-stage-main">A letra sincronizada aparecerá aqui</div>
+              <div id="karStageNext" class="kar-stage-next">Próxima frase...</div>
+            </div>
+          </div>
+
+          <audio id="karAudioPlayer" controls style="width: 100%; margin-top: 12px;"></audio>
+
+          <div class="row-actions mt-16">
+            <button id="karUsePlaybackBtn" class="btn-secondary btn-sm active" type="button">Ouvir Playback</button>
+            <button id="karUseVocalBtn" class="btn-secondary btn-sm" type="button" disabled>Ouvir Vocal Guia</button>
+          </div>
+
+          <div class="form-row-2 mt-16">
+            <div class="form-group">
+              <label for="karOverlay">Escurecer fundo: <span id="karOverlayVal">45%</span></label>
+              <input id="karOverlay" type="range" min="0" max="80" value="45" />
+            </div>
+            <div class="form-group">
+              <label for="karPosY">Altura da legenda: <span id="karPosYVal">50%</span></label>
+              <input id="karPosY" type="range" min="12" max="88" value="50" />
+            </div>
+          </div>
+
+          <div class="form-row-2 mt-16">
+            <div class="form-group">
+              <label for="karFontSize">Tamanho letra: <span id="karFontSizeVal">48px</span></label>
+              <input id="karFontSize" type="range" min="28" max="72" value="48" />
+            </div>
+            <div class="form-group">
+              <label for="karTextColor">Cor da letra</label>
+              <input id="karTextColor" type="color" value="#ffffff" />
+            </div>
+          </div>
+
+          <div class="form-row-2 mt-16" style="align-items: center;">
+            <div class="form-group">
+              <label class="checkbox-inline">
+                <input id="karWordEffect" type="checkbox" checked />
+                <span>Efeito karaokê palavra por palavra</span>
+              </label>
+            </div>
+            <div class="form-group">
+              <label for="karHighlightColor">Cor de destaque (cantando)</label>
+              <input id="karHighlightColor" type="color" value="#ffd54f" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card mt-20">
+        <div class="playlist-header">
+          <div>
+            <h2>3. Sincronização & Lista de Tempos</h2>
+            <p id="karTapHint" class="muted small">Clique em "Iniciar Marcação no Ritmo" e aperte Espaço na entrada de cada frase.</p>
+          </div>
+          <div class="table-actions">
+            <button id="karTapStartBtn" class="btn-primary btn-sm" type="button">Iniciar Marcação no Ritmo (Espaço)</button>
+            <button id="karTapPauseBtn" class="btn-secondary btn-sm hidden" type="button">Pausar (P)</button>
+            <button id="karTapNowBtn" class="btn-secondary btn-sm hidden" type="button">Marcar Linha Agora</button>
+            <button id="karShiftMinusBtn" class="btn-secondary btn-sm" type="button">Tudo -0.2s</button>
+            <button id="karShiftPlusBtn" class="btn-secondary btn-sm" type="button">Tudo +0.2s</button>
+            <label class="btn-secondary btn-sm file-label" style="margin: 0;">
+              Importar .LRC
+              <input id="karImportLrcInput" type="file" accept=".lrc,.txt" hidden />
+            </label>
+            <button id="karExportLrcBtn" class="btn-secondary btn-sm" type="button">Salvar .LRC</button>
+          </div>
+        </div>
+
+        <div class="form-row-3 mt-16" style="align-items: end;">
+          <div class="form-group">
+            <label for="karAiLang">Idioma da letra (IA)</label>
+            <select id="karAiLang">
+              <option value="pt" selected>Português</option>
+              <option value="en">Inglês</option>
+              <option value="es">Espanhol</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="karAiModel">Modelo Whisper (IA)</label>
+            <select id="karAiModel">
+              <option value="base" selected>Base — Rápido (~140 MB)</option>
+              <option value="small">Small — Mais preciso (~460 MB)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <div class="action-row">
+              <button id="karAiAlignBtn" class="btn-primary btn-sm" type="button">Sincronizar com IA</button>
+              <button id="karAiAlignAbortBtn" class="btn-danger btn-sm hidden" type="button">Cancelar IA</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="table-wrap kar-table-scroll mt-16">
+          <table class="history-table kar-lines-table">
+            <thead>
+              <tr>
+                <th style="width: 42px;">#</th>
+                <th>Frase</th>
+                <th style="width: 94px;">Início</th>
+                <th style="width: 94px;">Fim</th>
+                <th style="width: 310px;">Ajuste rápido</th>
+              </tr>
+            </thead>
+            <tbody id="karLinesBody">
+              <tr><td colspan="5" class="muted">Cole a letra acima e clique em "Carregar Letra na Lista".</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="form-stack mt-16">
+          <div class="form-row-3">
+            <div class="form-group">
+              <label for="karOutputName">Nome do vídeo MP4</label>
+              <input id="karOutputName" type="text" placeholder="Ex: Louvor_Karaoke" />
+            </div>
+            <div class="form-group">
+              <label for="karResolution">Resolução do vídeo</label>
+              <select id="karResolution">
+                <option value="720p" selected>HD 720p (Mais leve e rápido — ótimo para telão)</option>
+                <option value="1080p">Full HD 1080p (Máxima nitidez)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Pasta de destino</label>
+              <div class="folder-picker">
+                <input id="karFolderPath" type="text" readonly placeholder="Selecione onde salvar..." />
+                <button id="karSelectFolderBtn" class="btn-secondary" type="button">Escolher Pasta</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="action-row">
+            <button id="karExportBtn" class="btn-primary" type="button">Gerar Vídeo Karaokê (MP4)</button>
+          </div>
+        </div>
+
+        <div id="karProgressWrap" class="progress-wrap hidden">
+          <div class="progress-header">
+            <div class="progress-bar">
+              <div id="karProgressFill" class="progress-fill" style="width: 0%"></div>
+            </div>
+            <button id="karAbortBtn" class="btn-danger btn-sm hidden" type="button">Cancelar Vídeo</button>
+          </div>
+        </div>
+
+        <p id="karStatus" class="status-msg"></p>
+      </div>
+
+      <div class="card mt-20">
+        <h2>Histórico de Vídeos Karaokê</h2>
+        <div class="table-wrap">
+          <table class="history-table">
+            <thead>
+              <tr>
+                <th>Data</th>
+                <th>Resolução</th>
+                <th>Música</th>
+                <th>Vídeo gerado</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody id="karHistoryBody">
+              <tr><td colspan="5" class="muted">Nenhum vídeo karaokê gerado ainda.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Painel lateral de personalização de cores -->
+  <aside id="themeDrawer" class="drawer" aria-hidden="true">
+    <div class="drawer-header">
+      <h3>Personalizar Cores</h3>
+      <button id="closeThemeBtn" class="icon-btn" aria-label="Fechar">✕</button>
+    </div>
+
+    <p class="muted small">Altere qualquer cor abaixo para ver o resultado em tempo real.</p>
+
+    <div id="colorControls" class="color-controls"></div>
+
+    <div class="drawer-actions">
+      <button id="saveThemeBtn" class="btn-primary">Salvar no App</button>
+      <button id="resetThemeBtn" class="btn-secondary">Restaurar Padrão</button>
+      <div class="row-actions">
+        <button id="exportThemeBtn" class="btn-secondary">Exportar JSON</button>
+        <label class="btn-secondary file-label">
+          Importar JSON
+          <input id="importThemeInput" type="file" accept=".json" hidden />
+        </label>
+      </div>
+    </div>
+    <span id="themeStatus" class="status-msg"></span>
+  </aside>
+
+  <!-- Pop-up de confirmação global -->
+  <div id="confirmModal" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <h3 id="confirmModalTitle">Confirmar ação</h3>
+      <p id="confirmModalMsg">Tem certeza que deseja continuar?</p>
+      <div class="modal-actions">
+        <button id="confirmModalCancel" class="btn-secondary" type="button">Voltar</button>
+        <button id="confirmModalOk" class="btn-danger" type="button">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Sobre e Diagnóstico do Sistema -->
+  <div id="aboutModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="aboutModalTitle">
+    <div class="modal-box about-modal-box">
+      <div class="about-header">
+        <div class="about-title-row">
+          <span class="brand-dot"></span>
+          <h3 id="aboutModalTitle">Central de Mídia</h3>
+          <span class="version-badge">v1.0</span>
+        </div>
+        <button id="closeAboutBtn" class="icon-btn" type="button" aria-label="Fechar">✕</button>
+      </div>
+
+      <p class="muted small" style="margin-top: 4px;">
+        Suíte desktop offline para documentos, conversão de vídeo/áudio, downloads locais, separação de faixas por IA e estúdio de karaokê.
+      </p>
+
+      <div class="about-author-box">
+        <div class="about-author-title">Autoria & Créditos</div>
+        <p class="small" style="margin: 4px 0 0;">
+          Desenvolvido por <strong>Dyogo</strong> com auxílio de Inteligência Artificial (<strong>Google Gemini</strong>).
+        </p>
+        <p class="muted small" style="margin: 6px 0 0;">
+          Motores open-source integrados: Flask, PyWebView, FFmpeg, yt-dlp, Demucs, stable-ts e faster-whisper.
+        </p>
+      </div>
+
+      <div class="about-diag-title">Diagnóstico dos Motores</div>
+      <div id="aboutDiagGrid" class="diag-grid">
+        <div class="diag-item">
+          <span id="diagFfmpegDot" class="diag-dot"></span>
+          <div>
+            <strong>FFmpeg</strong>
+            <div id="diagFfmpegText" class="muted small">Verificando...</div>
+          </div>
+        </div>
+        <div class="diag-item">
+          <span id="diagYtdlpDot" class="diag-dot"></span>
+          <div>
+            <strong>Downloads (yt-dlp)</strong>
+            <div id="diagYtdlpText" class="muted small">Verificando...</div>
+          </div>
+        </div>
+        <div class="diag-item">
+          <span id="diagDemucsDot" class="diag-dot"></span>
+          <div>
+            <strong>Separador IA (Demucs)</strong>
+            <div id="diagDemucsText" class="muted small">Verificando...</div>
+          </div>
+        </div>
+        <div class="diag-item">
+          <span id="diagKarAiDot" class="diag-dot"></span>
+          <div>
+            <strong>IA Sync Karaokê</strong>
+            <div id="diagKarAiText" class="muted small">Verificando...</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-actions" style="margin-top: 18px;">
+        <button id="aboutCloseFooterBtn" class="btn-primary" type="button">Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Container de Notificações Flutuantes (Toast) -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <script src="{{ url_for('static', filename='js/theme.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/converter.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/pdf_tools.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/media_tools.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/downloader.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/stems.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/karaoke.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/ui_extras.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

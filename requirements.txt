@@ -1,0 +1,12 @@
+Flask>=3.0.0
+pywebview>=5.0.0
+pywin32>=306; sys_platform == "win32"
+PyMuPDF>=1.24.0
+python-pptx>=1.0.0
+Pillow>=10.0.0
+yt-dlp>=2024.10.0
+
+# Motores de IA opcionais (instalados sob demanda dentro do app nas abas Separador IA e Estúdio Karaokê):
+# demucs
+# stable-ts
+# faster-whisper
