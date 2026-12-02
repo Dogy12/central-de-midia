@@ -7,6 +7,15 @@
 
 Suíte desktop **100% local e open-source** para preparação de apresentações, documentos PDF, conversão de vídeo/áudio, downloads locais, separação de faixas por Inteligência Artificial e produção de vídeos karaokê — otimizada para rodar diretamente na CPU, sem necessidade de placa de vídeo dedicada.
 
+## Download (Windows 64-bit)
+
+[![Baixar Instalador v1.0.0](https://img.shields.io/badge/Baixar%20Instalador-Windows%20v1.0.0-22c55e?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/Dogy12/central-de-midia/releases/download/v1.0.0/Setup_CentralDeMidia_v1.0.exe)
+
+- **Download direto:** [Setup_CentralDeMidia_v1.0.exe](https://github.com/Dogy12/central-de-midia/releases/download/v1.0.0/Setup_CentralDeMidia_v1.0.exe)
+- **Todas as versões:** [Página de Releases](https://github.com/Dogy12/central-de-midia/releases/latest)
+
+> **Aviso do Windows SmartScreen:** por ser um software open-source sem certificado digital pago, o Windows pode exibir *"O Windows protegeu o computador"* na primeira execução. Clique em **Mais informações** → **Executar assim mesmo**.
+
 ---
 
 ## Módulos Integrados
